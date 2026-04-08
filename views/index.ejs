@@ -1,0 +1,85 @@
+<%- include('blocks/header', { title }) %>
+
+<section class="panel panel--hero">
+  <div>
+    <h2>Seznam sportovců</h2>
+    <p>
+      Přidávejte, upravujte, prohlížejte a mažte záznamy známých sportovců uložené v databázi SQLite.
+    </p>
+  </div>
+  <a class="button button--primary" href="/sportovci/novy">
+    <i class="fa-solid fa-circle-plus"></i>
+    Nový záznam
+  </a>
+</section>
+
+<% if (notice) { %>
+  <div class="flash flash--success">
+    <i class="fa-solid fa-circle-check"></i>
+    <span><%= notice %></span>
+  </div>
+<% } %>
+
+<section class="panel">
+  <% if (athletes.length === 0) { %>
+    <div class="empty-state">
+      <i class="fa-solid fa-person-running"></i>
+      <h3>Databáze je zatím prázdná</h3>
+      <p>Začněte přidáním prvního známého sportovce pomocí formuláře.</p>
+      <a class="button button--primary" href="/sportovci/novy">Přidat sportovce</a>
+    </div>
+  <% } else { %>
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>Fotka</th>
+            <th>Jméno a příjmení</th>
+            <th>Sport</th>
+            <th>Stát</th>
+            <th>Datum narození</th>
+            <th>Akce</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% athletes.forEach((athlete) => { %>
+            <tr>
+              <td>
+                <img
+                  class="table-photo"
+                  src="<%= athlete.photo %>"
+                  alt="<%= athlete.first_name %> <%= athlete.last_name %>"
+                >
+              </td>
+              <td>
+                <a class="table-name" href="/sportovci/<%= athlete.id %>">
+                  <%= athlete.first_name %> <%= athlete.last_name %>
+                </a>
+              </td>
+              <td><%= athlete.sport %></td>
+              <td><%= athlete.country %></td>
+              <td><%= athlete.birth_date.split('-').reverse().join('.') %></td>
+              <td>
+                <div class="actions">
+                  <a class="icon-link" href="/sportovci/<%= athlete.id %>" title="Detail">
+                    <i class="fa-solid fa-eye"></i>
+                  </a>
+                  <a class="icon-link" href="/sportovci/<%= athlete.id %>/upravit" title="Upravit">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                  </a>
+                  <form action="/sportovci/<%= athlete.id %>/smazat" method="post" onsubmit="return confirm('Opravdu chcete smazat tento záznam?');">
+                    <button class="icon-link icon-link--danger" type="submit" title="Smazat">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </form>
+                </div>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  <% } %>
+</section>
+
+<%- include('blocks/footer') %>

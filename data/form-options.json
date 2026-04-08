@@ -1,0 +1,19 @@
+{
+  "sports": [
+    "fotbal",
+    "hokej",
+    "atletika",
+    "lyžování",
+    "rychlobruslení"
+  ],
+  "countries": [
+    "Česko",
+    "Slovensko",
+    "Německo",
+    "Rakousko",
+    "Polsko",
+    "Norsko",
+    "Kanada",
+    "USA"
+  ]
+}

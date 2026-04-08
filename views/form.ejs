@@ -1,0 +1,101 @@
+<%- include('blocks/header', { title }) %>
+
+<section class="panel panel--hero">
+  <div>
+    <h2><%= heading %></h2>
+    <p>Vyplňte kompletní údaje o sportovci. Formulář používá validaci na straně klienta i serveru.</p>
+  </div>
+  <a class="button button--ghost" href="/sportovci">
+    <i class="fa-solid fa-arrow-left"></i>
+    Zpět na seznam
+  </a>
+</section>
+
+<% if (errors.length > 0) { %>
+  <div class="flash flash--error">
+    <i class="fa-solid fa-circle-exclamation"></i>
+    <div>
+      <strong>Formulář obsahuje chyby:</strong>
+      <ul>
+        <% errors.forEach((error) => { %>
+          <li><%= error %></li>
+        <% }) %>
+      </ul>
+    </div>
+  </div>
+<% } %>
+
+<section class="panel">
+  <form class="athlete-form" action="<%= action %>" method="post" enctype="multipart/form-data">
+    <div class="form-grid">
+      <div class="field">
+        <label for="first_name">Jméno</label>
+        <input id="first_name" name="first_name" type="text" required value="<%= athlete.first_name %>">
+      </div>
+
+      <div class="field">
+        <label for="last_name">Příjmení</label>
+        <input id="last_name" name="last_name" type="text" required value="<%= athlete.last_name %>">
+      </div>
+
+      <div class="field">
+        <label for="birth_date">Datum narození</label>
+        <input id="birth_date" name="birth_date" type="date" required value="<%= athlete.birth_date %>">
+      </div>
+
+      <div class="field">
+        <label for="country">Stát</label>
+        <select id="country" name="country" required>
+          <option value="">Vyberte stát</option>
+          <% countries.forEach((country) => { %>
+            <option value="<%= country %>" <%= athlete.country === country ? 'selected' : '' %>><%= country %></option>
+          <% }) %>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="weight">Váha (kg)</label>
+        <input id="weight" name="weight" type="number" min="1" step="0.1" required value="<%= athlete.weight %>">
+      </div>
+
+      <div class="field">
+        <label for="height">Výška (cm)</label>
+        <input id="height" name="height" type="number" min="1" step="0.1" required value="<%= athlete.height %>">
+      </div>
+
+      <div class="field field--full">
+        <label for="sport">Sportovní odvětví</label>
+        <select id="sport" name="sport" required>
+          <option value="">Vyberte sportovní odvětví</option>
+          <% sports.forEach((sport) => { %>
+            <option value="<%= sport %>" <%= athlete.sport === sport ? 'selected' : '' %>><%= sport %></option>
+          <% }) %>
+        </select>
+      </div>
+
+      <div class="field field--full">
+        <label for="photo">Fotka sportovce (soubor)</label>
+        <input id="photo" name="photo" type="file" accept="image/*" <%= isEdit ? '' : 'required' %>>
+        <% if (isEdit && athlete.photo) { %>
+          <p class="hint">Aktuální soubor:</p>
+          <img class="preview-photo" src="<%= athlete.photo %>" alt="<%= athlete.first_name %> <%= athlete.last_name %>">
+        <% } %>
+      </div>
+
+      <div class="field field--full">
+        <label for="career">Kariéra</label>
+        <textarea id="career" name="career" rows="8" required><%= athlete.career %></textarea>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="button button--primary" type="submit">
+        <i class="fa-solid <%= isEdit ? 'fa-floppy-disk' : 'fa-check' %>"></i>
+        <%= submitLabel %>
+      </button>
+      <a class="button button--ghost" href="/sportovci">Zrušit</a>
+    </div>
+  </form>
+</section>
+
+<%- include('blocks/footer') %>

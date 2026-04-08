@@ -1,0 +1,17 @@
+{
+  "name": "sportovci",
+  "version": "1.0.0",
+  "description": "Ukázková CRUD aplikace v Node.js, Express, EJS a SQLite pro správu známých sportovců.",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "author": "ML",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "multer": "^2.0.2",
+    "sqlite3": "^5.1.7"
+  }
+}

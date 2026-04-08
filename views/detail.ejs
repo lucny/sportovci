@@ -1,0 +1,81 @@
+<%- include('blocks/header', { title }) %>
+
+<section class="panel panel--hero">
+  <div>
+    <h2>Detail sportovce</h2>
+    <% if (typeof notice !== 'undefined' && notice) { %>
+      <p><%= notice %></p>
+    <% } else { %>
+      <p>Podrobné informace o vybraném sportovci uložené v databázi.</p>
+    <% } %>
+  </div>
+  <div class="hero-actions">
+    <a class="button button--ghost" href="/sportovci">
+      <i class="fa-solid fa-arrow-left"></i>
+      Zpět na seznam
+    </a>
+    <a class="button button--primary" href="/sportovci/<%= athlete.id %>/upravit">
+      <i class="fa-solid fa-pen-to-square"></i>
+      Upravit
+    </a>
+  </div>
+</section>
+
+<% if (typeof notice !== 'undefined' && notice) { %>
+  <div class="flash flash--success">
+    <i class="fa-solid fa-circle-check"></i>
+    <span><%= notice %></span>
+  </div>
+<% } %>
+
+<section class="panel detail-layout">
+  <div class="detail-photo-wrap">
+    <img class="detail-photo" src="<%= athlete.photo %>" alt="<%= athlete.first_name %> <%= athlete.last_name %>">
+  </div>
+
+  <div class="detail-content">
+    <h3><%= athlete.first_name %> <%= athlete.last_name %></h3>
+    <dl class="detail-list">
+      <div>
+        <dt>Datum narození</dt>
+        <dd><%= athlete.birth_date.split('-').reverse().join('.') %></dd>
+      </div>
+      <div>
+        <dt>Váha</dt>
+        <dd><%= athlete.weight %> kg</dd>
+      </div>
+      <div>
+        <dt>Výška</dt>
+        <dd><%= athlete.height %> cm</dd>
+      </div>
+      <div>
+        <dt>Stát</dt>
+        <dd><%= athlete.country %></dd>
+      </div>
+      <div>
+        <dt>Sportovní odvětví</dt>
+        <dd><%= athlete.sport %></dd>
+      </div>
+    </dl>
+
+    <article class="career-box">
+      <h4>Kariéra</h4>
+      <p><%= athlete.career %></p>
+    </article>
+
+    <div class="actions actions--detail">
+      <a class="button button--primary" href="/sportovci/<%= athlete.id %>/upravit">
+        <i class="fa-solid fa-pen"></i>
+        Upravit záznam
+      </a>
+      <form action="/sportovci/<%= athlete.id %>/smazat" method="post" onsubmit="return confirm('Opravdu chcete záznam smazat?');">
+        <button class="button button--danger" type="submit">
+          <i class="fa-solid fa-trash"></i>
+          Smazat záznam
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<%- include('blocks/footer') %>
